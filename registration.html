@@ -1,0 +1,110 @@
+<!-- registration.html - Registration Page -->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Student Portal | Registration</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0-alpha1/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { font-family: 'Plus Jakarta Sans', sans-serif; background: linear-gradient(145deg, #f8fafc 0%, #eef2ff 50%, #f1f5f9 100%); min-height: 100vh; color: #0f172a; }
+        .bg-blur-circle { position: fixed; border-radius: 50%; filter: blur(80px); z-index: -1; pointer-events: none; }
+        .circle-1 { width: 500px; height: 500px; background: radial-gradient(circle, rgba(99,102,241,0.3) 0%, rgba(168,85,247,0.1) 100%); top: -200px; right: -100px; }
+        .circle-2 { width: 600px; height: 600px; background: radial-gradient(circle, rgba(245, 197, 66, 0.941) 0%, rgba(245,158,11,0.05) 100%); bottom: -250px; left: -150px; }
+        .nav-premium { background: rgba(255, 255, 255, 0.92); backdrop-filter: blur(20px); border-radius: 80px; margin: 24px 32px; padding: 0.5rem 2rem; box-shadow: 0 8px 32px rgba(0,0,0,0.04); border: 1px solid rgba(255,255,255,0.6); }
+        .nav-premium .navbar-brand { font-weight: 800; font-size: 1.7rem; background: linear-gradient(135deg, #4f46e5, #7c3aed, #fdd10c); -webkit-background-clip: text; background-clip: text; color: transparent; }
+        .nav-premium .nav-link { font-weight: 600; margin: 0 4px; border-radius: 50px; padding: 8px 24px; color: #334155 !important; transition: all 0.25s ease; }
+        .nav-premium .nav-link:hover { background: linear-gradient(135deg, #4f46e5, #7c3aed); color: white !important; transform: translateY(-2px); }
+        .nav-premium .nav-link.active { background: linear-gradient(135deg, #4f46e5, #7c3aed); color: white !important; }
+        .card-glass { background: rgba(255, 255, 255, 0.96); backdrop-filter: blur(12px); border-radius: 48px; border: none; box-shadow: 0 25px 50px -12px rgba(0,0,0,0.08); }
+        .input-premium { background: white; border: 2px solid #e2e8f0; border-radius: 28px; padding: 12px 20px; transition: all 0.25s; }
+        .input-premium:focus { border-color: #4f46e5; box-shadow: 0 0 0 4px rgba(79,70,229,0.1); outline: none; }
+        .btn-primary-premium { background: linear-gradient(135deg, #4f46e5, #7c3aed); border: none; border-radius: 60px; padding: 12px 32px; font-weight: 700; color: white; box-shadow: 0 4px 14px rgba(79,70,229,0.35); }
+        .btn-primary-premium:hover { transform: scale(1.02); color: white; }
+        .error-msg { color: #e11d48; font-size: 0.75rem; margin-top: 5px; display: flex; align-items: center; gap: 5px; }
+        @keyframes fadeUp { from { opacity: 0; transform: translateY(30px); } to { opacity: 1; transform: translateY(0); } }
+        section { animation: fadeUp 0.7s ease-out forwards; }
+        .footer-gloss { background: rgba(255,255,255,0.7); backdrop-filter: blur(10px); border-radius: 60px; padding: 1rem; }
+    </style>
+</head>
+<body>
+<div class="bg-blur-circle circle-1"></div>
+<div class="bg-blur-circle circle-2"></div>
+<nav class="navbar navbar-expand-lg nav-premium fixed-top">
+    <div class="container-fluid">
+        <a class="navbar-brand" href="index.html"><i class="fas fa-graduation-cap me-2"></i>Student Portal</a>
+        <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#mainNav"><span class="navbar-toggler-icon"></span></button>
+        <div class="collapse navbar-collapse" id="mainNav">
+            <ul class="navbar-nav ms-auto">
+                <li class="nav-item"><a class="nav-link" href="index.html">Home</a></li>
+                <li class="nav-item"><a class="nav-link active" href="registration.html">Registration</a></li>
+                <li class="nav-item"><a class="nav-link" href="dashboard.html">Dashboard</a></li>
+                <li class="nav-item"><a class="nav-link" href="courses.html">Courses</a></li>
+                <li class="nav-item"><a class="nav-link" href="feedback.html">Feedback</a></li>
+            </ul>
+        </div>
+    </div>
+</nav>
+<div class="container" style="margin-top: 130px;">
+    <section>
+        <div class="row justify-content-center">
+            <div class="col-lg-8">
+                <div class="card-glass p-4 p-lg-5">
+                    <h2 class="fw-bold text-center mb-4"><i class="fas fa-user-plus me-2 gradient-text"></i>Student Registration</h2>
+                    <form id="registrationForm">
+                        <div class="mb-3"><label class="form-label fw-semibold">Full Name</label><input type="text" id="fullName" class="form-control input-premium" placeholder="Enter your full name"></div>
+                        <div class="mb-3"><label class="form-label fw-semibold">Email</label><input type="email" id="email" class="form-control input-premium" placeholder="student@example.com"></div>
+                        <div class="mb-3"><label class="form-label fw-semibold">Password</label><input type="password" id="password" class="form-control input-premium" placeholder="Create password"></div>
+                        <div class="mb-3"><label class="form-label fw-semibold">Confirm Password</label><input type="password" id="confirmPassword" class="form-control input-premium" placeholder="Confirm password"></div>
+                        <div class="mb-3"><label class="form-label fw-semibold">Age</label><input type="text" id="age" class="form-control input-premium" placeholder="Enter numeric age"></div>
+                        <div class="mb-3"><label class="form-label fw-semibold">Gender</label><select id="gender" class="form-select input-premium"><option value="">Select Gender</option><option value="Male">Male</option><option value="Female">Female</option><option value="Other">Other</option></select></div>
+                        <div id="formErrors" class="mb-3"></div>
+                        <button type="submit" class="btn btn-primary-premium w-100">Register & Continue <i class="fas fa-arrow-right ms-2"></i></button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </section>
+</div>
+<footer class="container footer-gloss text-center py-3 my-5"><p class="text-muted mb-0"><i class="fas fa-copyright me-1"></i> 2026 Student Portal - Registration</p></footer>
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0-alpha1/dist/js/bootstrap.bundle.min.js"></script>
+<script>
+    document.getElementById('registrationForm').addEventListener('submit', function(e) {
+        e.preventDefault();
+        let name = document.getElementById('fullName').value.trim();
+        let email = document.getElementById('email').value.trim();
+        let password = document.getElementById('password').value;
+        let confirmPwd = document.getElementById('confirmPassword').value;
+        let age = document.getElementById('age').value.trim();
+        let gender = document.getElementById('gender').value;
+        let errors = [];
+        // Presence checks
+        if(!name) errors.push("Name is required.");
+        if(!email) errors.push("Email is required.");
+        if(!password) errors.push("Password is required.");
+        if(!confirmPwd) errors.push("Confirm Password is required.");
+        if(!age) errors.push("Age is required.");
+        if(!gender) errors.push("Gender is required.");
+        // Email format
+        if(email && !/^[^\s@]+@([^\s@.,]+\.)+[^\s@.,]{2,}$/.test(email)) errors.push("Invalid email format.");
+        // Password match
+        if(password && confirmPwd && password !== confirmPwd) errors.push("Passwords do not match.");
+        // Age numeric check
+        if(age && isNaN(age)) errors.push("Age must be a numeric value.");
+        if(age && !isNaN(age) && (Number(age) <= 0 || Number(age) > 120)) errors.push("Enter a valid age (1-120).");
+        if(errors.length > 0) {
+            let errorHtml = '<div class="alert alert-danger">'+errors.join('<br>')+'</div>';
+            document.getElementById('formErrors').innerHTML = errorHtml;
+        } else {
+            localStorage.setItem('studentName', name);
+            window.location.href = 'dashboard.html';
+        }
+    });
+    const currentPage = window.location.pathname.split("/").pop() || "registration.html";
+    document.querySelectorAll('.nav-link').forEach(link => { if(link.getAttribute('href') === currentPage) link.classList.add('active'); });
+</script>
+</body>
+</html>
